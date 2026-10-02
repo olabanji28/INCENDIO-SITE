@@ -72,7 +72,16 @@ export type AtelierHold = {
   phone: string | null;
 };
 
+export type AtelierMember = {
+  id: string;
+  name: string;
+  email: string;
+  createdAt: string;
+  orders: number;
+};
+
 export type AtelierDesk = {
   looks: AtelierLook[];
   holds: AtelierHold[];
+  members: AtelierMember[];
 };

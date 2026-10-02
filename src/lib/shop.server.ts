@@ -651,6 +651,32 @@ export async function fetchAtelier(pin: string): Promise<AtelierDesk> {
       address: row.address,
       phone: row.phone,
     })),
+    members: (
+      await sql<{
+        id: string;
+        name: string;
+        email: string;
+        created_at: string;
+        orders: number;
+      }>`
+        select
+          u."id" as id,
+          u."name" as name,
+          u."email" as email,
+          to_char(u."createdAt" at time zone 'UTC', 'YYYY-MM-DD') as created_at,
+          count(o.id)::int as orders
+        from "user" u
+        left join orders o on o.user_id = u."id"
+        group by u."id"
+        order by u."createdAt" desc
+      `
+    ).map((row) => ({
+      id: row.id,
+      name: row.name,
+      email: row.email,
+      createdAt: row.created_at,
+      orders: Number(row.orders),
+    })),
   };
 }
 

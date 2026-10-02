@@ -73,7 +73,6 @@ export const settleBalance = createServerFn({ method: "POST" })
 
 export const openAtelier = createServerFn({ method: "POST" })
   .validator((input: unknown) => parsed(atelierSchema, input))
-  .middleware([authMiddleware])
   .handler(async ({ data }) => {
     const { fetchAtelier } = await import("./shop.server");
     return fetchAtelier(data.pin);
@@ -81,7 +80,6 @@ export const openAtelier = createServerFn({ method: "POST" })
 
 export const releaseLook = createServerFn({ method: "POST" })
   .validator((input: unknown) => parsed(releaseSchema, input))
-  .middleware([authMiddleware])
   .handler(async ({ data }) => {
     const { releasePiece } = await import("./shop.server");
     return releasePiece(data.pin, data.productId);
